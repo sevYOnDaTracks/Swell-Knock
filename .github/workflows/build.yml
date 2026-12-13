@@ -25,13 +25,12 @@ jobs:
           cd build/SwellKnock_artefacts/Release
           ditto -c -k --keepParent VST3 ../../../package/Swell-Knock-macOS-VST3.zip
           ditto -c -k --keepParent AU ../../../package/Swell-Knock-macOS-AU.zip
-          ditto -c -k --keepParent Standalone ../../../package/Swell-Knock-macOS-Standalone.zip
       - name: Package Windows binaries
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Path package -Force
-          Compress-Archive -Path 'build/SwellKnock_artefacts/Release/VST3/*.vst3', 'build/SwellKnock_artefacts/Release/Standalone/*.exe' -DestinationPath 'package/Swell-Knock-Windows.zip'
+          Compress-Archive -Path 'build/SwellKnock_artefacts/Release/VST3/*.vst3' -DestinationPath 'package/Swell-Knock-Windows.zip'
       - uses: actions/upload-artifact@v4
         with:
           name: Swell-Knock-${{ runner.os }}
