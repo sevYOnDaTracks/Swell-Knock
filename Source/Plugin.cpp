@@ -4,6 +4,7 @@
 #include <juce_dsp/juce_dsp.h>
 #include "BinaryData.h"
 #include "KnockDSP.h"
+#include "SwellLang.h"
 class KnockProcessor;
 class KnockLook : public juce::LookAndFeel_V4 {
 public:
@@ -68,7 +69,7 @@ KnockEditor::KnockEditor(KnockProcessor& p):AudioProcessorEditor(p),proc(p){setS
 void KnockEditor::paint(juce::Graphics& g){g.fillAll(juce::Colour(0xff1b1c20));
  g.setColour(juce::Colour(0xffb6b7bf)); g.setFont(juce::FontOptions(12.f)); g.drawText("v" JucePlugin_VersionString "  /  by @sevyondatracks",getWidth()-248,getHeight()-22,224,18,juce::Justification::centredRight);
 g.setColour(juce::Colour(0xff34353b));g.drawHorizontalLine(85,0,470);g.drawImageWithin(logo,30,28,32,29,juce::RectanglePlacement::centred);g.setColour(juce::Colour(0xffeeeef1));g.setFont(juce::FontOptions(25.f,juce::Font::bold));g.drawText("swell",74,20,130,32,juce::Justification::left);g.setFont(juce::FontOptions(10.f));g.drawText("AUDIO",75,51,120,15,juce::Justification::left);g.setFont(juce::FontOptions(56.f,juce::Font::bold));g.drawText("KNOCK",0,105,470,65,juce::Justification::centred);
- g.setColour(juce::Colour(0xff9a9ba3));g.setFont(juce::FontOptions(13.f));g.drawText("Un bouton. Plus d'impact.",0,167,470,20,juce::Justification::centred);
+ g.setColour(juce::Colour(0xff9a9ba3));g.setFont(juce::FontOptions(13.f));g.drawText(swell::tr("One knob. More impact.","Un bouton. Plus d'impact.","Un botón. Más pegada."),0,167,470,20,juce::Justification::centred);
  // Values are painted above the knob by a child-independent central label area below.
  g.setColour(juce::Colour(0xffff8a3d));g.setFont(juce::FontOptions(23.f,juce::Font::bold));g.drawText(juce::String((int)knob.getValue())+" %",0,450,470,30,juce::Justification::centred);g.setFont(juce::FontOptions(13.f));g.setColour(juce::Colour(0xff9a9ba3));g.drawText(bypass.getToggleState()?"Bypass":knob.getValue()==0?"Clean":knob.getValue()<34?"Defined":knob.getValue()<70?"Punchy":"Hard",0,490,470,25,juce::Justification::centred);}
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter(){return new KnockProcessor();}
