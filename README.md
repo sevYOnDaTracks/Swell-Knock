@@ -1,4 +1,4 @@
-# Swell Knock — 0.1.0 prototype
+# Swell Knock — 0.2.0 prototype
 
 ![Swell Knock à 70 % — Standalone Windows](docs/swell-knock-windows.png)
 
